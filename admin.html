@@ -1,0 +1,147 @@
+# Your-choice<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Your Choice Furniture</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f3f6fa; margin: 0; padding: 16px; color: #1f2937; }
+    .container { max-width: 600px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    h1 { text-align: center; color: #0b3d91; font-size: 1.5rem; margin-bottom: 16px; }
+    label { display: block; font-weight: 600; margin-top: 12px; margin-bottom: 4px; font-size: 0.92rem; }
+    input[type="text"], input[type="file"] { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
+    button { width: 100%; margin-top: 16px; padding: 12px; background: #0b3d91; color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    button:disabled { background: #9ca3af; }
+    #status { margin-top: 12px; text-align: center; font-weight: 600; font-size: 0.92rem; }
+    .list { margin-top: 24px; border-top: 1px solid #e2e8f0; padding-top: 16px; }
+    .item { display: flex; align-items: center; gap: 12px; background: #f8fafc; padding: 10px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #e2e8f0; }
+    .item img { width: 60px; height: 60px; object-fit: cover; border-radius: 6px; }
+    .item-info { flex: 1; }
+    .item-info h4 { margin: 0 0 4px; font-size: 0.95rem; }
+    .item-info p { margin: 0; font-size: 0.85rem; color: #0b3d91; font-weight: 600; }
+    .del-btn { width: auto; margin: 0; padding: 6px 12px; background: #dc2626; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Your Choice Furniture — Admin</h1>
+    <form id="uploadForm">
+      <label>Product Name *</label>
+      <input type="text" id="prodName" placeholder="e.g. Executive Office Chair / Air Cooler" required />
+
+      <label>Price (Optional)</label>
+      <input type="text" id="prodPrice" placeholder="e.g. ₹4,500" />
+
+      <label>Select Photo *</label>
+      <input type="file" id="prodPhoto" accept="image/*" required />
+
+      <button type="submit" id="uploadBtn">Upload Product</button>
+    </form>
+    <div id="status"></div>
+
+    <div class="list">
+      <h3>Uploaded Products</h3>
+      <div id="productList">Loading...</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBejV5k2yS6JR4Hz0sTrluU6NQnlMnhObQ",
+      authDomain: "your-choice-furniture.firebaseapp.com",
+      databaseURL: "https://your-choice-furniture-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "your-choice-furniture",
+      storageBucket: "your-choice-furniture.firebasestorage.app",
+      messagingSenderId: "748074179262",
+      appId: "1:748074179262:web:062acaeed5e7037aa61cef"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const productsRef = ref(db, "products");
+
+    const form = document.getElementById("uploadForm");
+    const status = document.getElementById("status");
+    const uploadBtn = document.getElementById("uploadBtn");
+    const listEl = document.getElementById("productList");
+
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = (e) => {
+          const img = new Image();
+          img.src = e.target.result;
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxW = 800;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.72));
+          };
+        };
+      });
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("prodName").value.trim();
+      const price = document.getElementById("prodPrice").value.trim();
+      const file = document.getElementById("prodPhoto").files[0];
+      if (!name || !file) return;
+
+      uploadBtn.disabled = true;
+      status.style.color = "#0b3d91";
+      status.textContent = "Uploading...";
+
+      try {
+        const imageData = await compressImage(file);
+        await push(productsRef, { name, price, imageUrl: imageData, createdAt: Date.now() });
+        status.style.color = "#15803d";
+        status.textContent = "Product upload ho gaya!";
+        form.reset();
+      } catch (err) {
+        status.style.color = "#dc2626";
+        status.textContent = "Error: " + err.message;
+      } finally {
+        uploadBtn.disabled = false;
+      }
+    });
+
+    onValue(productsRef, (snapshot) => {
+      listEl.innerHTML = "";
+      const data = snapshot.val();
+      if (!data) {
+        listEl.textContent = "Abhi koi product nahi hai.";
+        return;
+      }
+      Object.keys(data).forEach((key) => {
+        const p = data[key];
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `
+          <img src="${p.imageUrl || ''}" alt="${p.name || ''}" />
+          <div class="item-info">
+            <h4>${p.name || 'Product'}</h4>
+            <p>${p.price || ''}</p>
+          </div>
+          <button class="del-btn" data-id="${key}">Delete</button>
+        `;
+        div.querySelector(".del-btn").addEventListener("click", () => {
+          if (confirm("Ye product delete karein?")) {
+            remove(ref(db, "products/" + key));
+          }
+        });
+        listEl.appendChild(div);
+      });
+    });
+  </script>
+</body>
+</html>
+              -furniture-
