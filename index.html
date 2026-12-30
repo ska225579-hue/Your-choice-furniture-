@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Choice Furniture — Bhokardan Naka, Jalna</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f3f6fa; color: #1f2937; min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* Header (Banner Blue Theme) */
+    header {
+      background: linear-gradient(135deg, #0b3d91, #1e5cb3);
+      color: #ffffff;
+      text-align: center;
+      padding: 24px 15px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+    header h1 { font-size: 2.1rem; margin-bottom: 6px; font-style: italic; letter-spacing: 0.5px; }
+    header p { font-size: 0.95rem; margin-bottom: 14px; color: #fde68a; font-weight: 600; }
+    .header-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .header-btn {
+      background: #ffffff;
+      color: #0b3d91;
+      text-decoration: none;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .header-btn.wa { background: #25d366; color: #ffffff; }
+
+    /* Categories Strip */
+    .categories {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #ffffff;
+      padding: 12px 10px;
+      border-bottom: 1px solid #dbe4f0;
+    }
+    .cat-tag {
+      background: #e8f0fe;
+      color: #0b3d91;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid #c5d9f7;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 14px;
+    }
+
+    #status-msg {
+      text-align: center;
+      color: #4b5563;
+      font-size: 1rem;
+      padding: 40px 10px;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #e2e8f0;
+    }
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      cursor: pointer;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      text-align: center;
+    }
+    .card-title { font-size: 1.02rem; font-weight: 700; color: #111827; margin-bottom: 6px; }
+    .card-price { font-size: 0.98rem; font-weight: 700; color: #0b3d91; margin-bottom: 12px; }
+
+    .wa-btn {
+      margin-top: auto;
+      display: block;
+      background: #25d366;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* Image Popup Modal */
+    #imgModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+    #imgModal img { max-width: 100%; max-height: 85vh; border-radius: 10px; background: #fff; }
+
+    /* Footer */
+    footer {
+      background: #0b3d91;
+      color: #ffffff;
+      text-align: center;
+      padding: 24px 15px;
+      margin-top: 30px;
+    }
+    footer h3 { font-size: 1.3rem; color: #fde68a; margin-bottom: 6px; }
+    footer p { font-size: 0.92rem; line-height: 1.6; opacity: 0.95; }
+    footer .address { margin-top: 6px; font-weight: 600; }
+    footer .phone { margin-top: 8px; font-weight: 700; font-size: 0.98rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Your Choice Furniture</h1>
+    <p>Designer Chairs & Office Furniture | All Types of Air Coolers</p>
+    <div class="header-actions">
+      <a class="header-btn" href="tel:+919322646344">Call: 93226 46344</a>
+      <a class="header-btn" href="tel:+919967861846">Call: 99678 61846</a>
+      <a class="header-btn wa" href="https://wa.me/919322646344?text=Hello%20Your%20Choice%20Furniture%2C%20mujhe%20furniture%20ya%20cooler%20ke%20rates%20ki%20jankari%20chahiye." target="_blank">WhatsApp Chat</a>
+    </div>
+  </header>
+
+  <div class="categories">
+    <span class="cat-tag">Designer Chairs</span>
+    <span class="cat-tag">Office Furniture</span>
+    <span class="cat-tag">Air Coolers</span>
+    <span class="cat-tag">Almirah</span>
+  </div>
+
+  <main>
+    <div id="status-msg">Products load ho rahe hain...</div>
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <div id="imgModal" onclick="this.style.display='none'">
+    <img id="modalImg" src="" alt="Product Photo" />
+  </div>
+
+  <footer>
+    <h3>Your Choice Furniture</h3>
+    <p>Designer Chairs & Office Furniture | All Types of Air Coolers</p>
+    <p class="address">Address: Bhokardan Naka, Jalna</p>
+    <p class="phone">Contact: +91 93226 46344 | +91 99678 61846</p>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBejV5k2yS6JR4Hz0sTrluU6NQnlMnhObQ",
+      authDomain: "your-choice-furniture.firebaseapp.com",
+      databaseURL: "https://your-choice-furniture-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "your-choice-furniture",
+      storageBucket: "your-choice-furniture.firebasestorage.app",
+      messagingSenderId: "748074179262",
+      appId: "1:748074179262:web:062acaeed5e7037aa61cef"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const productsRef = ref(db, "products");
+
+    const grid = document.getElementById("productGrid");
+    const statusMsg = document.getElementById("status-msg");
+    const modal = document.getElementById("imgModal");
+    const modalImg = document.getElementById("modalImg");
+    const whatsappNumber = "919322646344";
+
+    onValue(productsRef, (snapshot) => {
+      grid.innerHTML = "";
+      const data = snapshot.val();
+
+      if (!data) {
+        statusMsg.style.display = "block";
+        statusMsg.textContent = "Abhi koi product upload nahi hua hai.";
+        return;
+      }
+
+      statusMsg.style.display = "none";
+
+      Object.keys(data).forEach((key) => {
+        const p = data[key];
+        const name = p.name || "Product";
+        const price = p.price ? `<div class="card-price">${p.price}</div>` : "";
+        const imgUrl = p.imageUrl || p.image || p.photo || "";
+        const msg = encodeURIComponent(`Hello Your Choice Furniture, mujhe "${name}" ke baare mein jankari chahiye.`);
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img src="${imgUrl}" alt="${name}" loading="lazy">
+          <div class="card-body">
+            <div class="card-title">${name}</div>
+            ${price}
+            <a class="wa-btn" href="https://wa.me/${whatsappNumber}?text=${msg}" target="_blank">
+              WhatsApp par Order karein
+            </a>
+          </div>
+        `;
+
+        card.querySelector("img").addEventListener("click", () => {
+          if (imgUrl) {
+            modalImg.src = imgUrl;
+            modal.style.display = "flex";
+          }
+        });
+
+        grid.appendChild(card);
+      });
+    }, (error) => {
+      statusMsg.style.display = "block";
+      statusMsg.textContent = "Error: " + error.message;
+    });
+  </script>
+
+</body>
+</html>
