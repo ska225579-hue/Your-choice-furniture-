@@ -3,565 +3,158 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Your Choice Furniture — Bhokardan Naka, Jalna</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Your Choice Furniture — Jalna</title>
   <style>
-    :root {
-      --navy: #041026;
-      --navy-2: #0a2558;
-      --blue: #1246a8;
-      --blue-soft: #eff6ff;
-      --gold: #f5b942;
-      --gold-dark: #d99b1e;
-      --wa: #16a34a;
-      --wa-dark: #15803d;
-      --bg: #f4f7fb;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f3f6fb; color: #111827; min-height: 100vh; display: flex; flex-direction: column; }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Outfit', sans-serif; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-    }
-
-    /* Top Bar */
-    .topbar {
-      background: var(--navy);
-      color: #e2e8f0;
-      text-align: center;
-      font-size: 0.78rem;
-      padding: 8px 12px;
-      letter-spacing: 0.25px;
-    }
-    .topbar span { color: var(--gold); font-weight: 700; }
-
-    /* Sticky Navbar */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-    }
-    .nav-wrap {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--navy);
-    }
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--navy-2), var(--blue));
-      color: var(--gold);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 1rem;
-      box-shadow: 0 6px 14px rgba(10, 37, 88, 0.22);
-    }
-    .brand-text strong { display: block; font-size: 1.05rem; font-weight: 800; line-height: 1.1; }
-    .brand-text small { display: block; font-size: 0.66rem; color: var(--muted); font-weight: 700; letter-spacing: 0.5px; }
-
-    .nav-actions { display: flex; gap: 8px; }
-    .nbtn {
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      transition: 0.2s;
-    }
-    .nbtn-call { background: var(--blue-soft); color: var(--blue); border: 1px solid #bfdbfe; }
-    .nbtn-wa { background: var(--wa); color: #fff; box-shadow: 0 6px 14px rgba(22, 163, 74, 0.28); }
-    .nbtn-wa:hover { background: var(--wa-dark); }
-
-    /* Hero */
-    .hero {
-      background:
-        radial-gradient(circle at 85% 20%, rgba(245, 185, 66, 0.24), transparent 36%),
-        radial-gradient(circle at 12% 85%, rgba(37, 99, 235, 0.34), transparent 44%),
-        linear-gradient(135deg, #040d21 0%, #092252 56%, #0f3d91 100%);
+    header {
+      background: #0a2558;
       color: #fff;
-      padding: 50px 16px 68px;
       text-align: center;
+      padding: 26px 14px;
     }
-    .hero-wrap { max-width: 860px; margin: 0 auto; }
-    .hero-pill {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(245, 185, 66, 0.5);
-      color: #fef3c7;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-    }
-    .hero h1 {
-      font-size: clamp(2.1rem, 6vw, 3.6rem);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.8px;
-      margin-bottom: 12px;
-    }
-    .hero h1 span { color: var(--gold); }
-    .hero p {
-      font-size: clamp(0.94rem, 2vw, 1.1rem);
-      color: #dbeafe;
-      max-width: 640px;
-      margin: 0 auto 24px;
-      line-height: 1.6;
-    }
-    .hero-cta {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .btn-hero {
+    header h1 { font-size: 1.9rem; color: #f5b942; margin-bottom: 6px; }
+    header p { font-size: 0.92rem; color: #dbeafe; margin-bottom: 14px; }
+    .btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn {
       text-decoration: none;
-      padding: 12px 22px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: transform 0.2s;
-    }
-    .btn-hero:active { transform: scale(0.97); }
-    .btn-gold { background: linear-gradient(135deg, #f5b942, #e69d17); color: #07142b; box-shadow: 0 10px 22px rgba(245, 185, 66, 0.34); }
-    .btn-glass { background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); }
-
-    /* Shop Card */
-    .shop-card-wrap {
-      max-width: 980px;
-      width: calc(100% - 28px);
-      margin: -34px auto 0;
-      position: relative;
-      z-index: 5;
-    }
-    .shop-card {
-      background: var(--surface);
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 18px 40px rgba(5, 19, 45, 0.14);
-    }
-    .shop-card img {
-      width: 100%;
-      display: block;
-      max-height: 400px;
-      object-fit: cover;
-      cursor: pointer;
-    }
-    .shop-card-foot {
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: #f8fafc;
-    }
-    .shop-card-foot strong { color: var(--navy); font-size: 0.94rem; }
-    .nums { display: flex; gap: 8px; flex-wrap: wrap; }
-    .nums a {
-      text-decoration: none;
-      color: var(--blue);
-      font-weight: 700;
-      font-size: 0.84rem;
-      background: var(--blue-soft);
-      padding: 6px 12px;
+      padding: 9px 16px;
       border-radius: 8px;
-      border: 1px solid #bfdbfe;
+      font-size: 0.86rem;
+      font-weight: bold;
     }
+    .btn-call { background: #fff; color: #0a2558; }
+    .btn-wa { background: #16a34a; color: #fff; }
 
-    /* Categories & Toolbar */
-    .controls {
-      max-width: 1280px;
+    .banner-box {
+      max-width: 900px;
+      margin: 16px auto 0;
+      padding: 0 12px;
       width: 100%;
-      margin: 26px auto 0;
-      padding: 0 16px;
     }
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-    }
-    .cat-tile {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 10px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
-    }
-    .cat-tile:hover { border-color: var(--blue); transform: translateY(-2px); }
-    .cat-tile.active {
-      background: linear-gradient(135deg, var(--navy-2), var(--blue));
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 10px 20px rgba(18, 70, 168, 0.24);
-    }
-    .cat-tile .ico { font-size: 1.4rem; display: block; margin-bottom: 4px; }
-    .cat-tile strong { font-size: 0.84rem; font-weight: 700; display: block; }
-
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-top: 16px;
-      background: var(--surface);
-      padding: 10px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-    }
-    .search-box {
-      flex: 1;
-      min-width: 200px;
-      position: relative;
-    }
-    .search-box input {
+    .banner-box img {
       width: 100%;
-      padding: 11px 14px 11px 40px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: #f8fafc;
-      font-size: 0.9rem;
-      outline: none;
-    }
-    .search-box input:focus { border-color: var(--blue); background: #fff; }
-    .search-box::before {
-      content: "🔍";
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 0.92rem;
-    }
-    .sort-select {
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: #f8fafc;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text);
-      outline: none;
-      cursor: pointer;
+      border-radius: 12px;
+      display: block;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
     }
 
-    /* Product Grid */
     main {
       flex: 1;
-      max-width: 1280px;
+      max-width: 1100px;
       width: 100%;
       margin: 0 auto;
-      padding: 24px 16px 46px;
+      padding: 22px 12px 36px;
     }
-    .head-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-    .head-row h2 { font-size: 1.38rem; font-weight: 800; color: var(--navy); }
-    .head-row span { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
-
-    #status-msg {
+    h2 {
+      font-size: 1.3rem;
+      color: #0a2558;
+      margin-bottom: 14px;
       text-align: center;
-      padding: 50px 16px;
-      background: var(--surface);
-      border-radius: 16px;
-      border: 1.5px dashed #cbd5e1;
-      color: var(--muted);
-      font-size: 0.95rem;
     }
-
-    .product-grid {
+    #status {
+      text-align: center;
+      background: #fff;
+      padding: 30px 14px;
+      border-radius: 12px;
+      color: #555;
+      border: 1px dashed #cbd5e1;
+    }
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 12px;
     }
-
     .card {
-      background: var(--surface);
-      border-radius: 18px;
+      background: #fff;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 18px 36px rgba(5, 19, 45, 0.12);
-    }
-    .img-box {
-      position: relative;
+    .card img {
       width: 100%;
-      height: 245px;
-      overflow: hidden;
-      background: #e2e8f0;
+      height: 170px;
+      object-fit: cover;
+      background: #e5e7eb;
       cursor: pointer;
     }
-    .img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-    }
-    .card:hover .img-box img { transform: scale(1.06); }
-    .pill-stock {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(5, 19, 45, 0.85);
-      color: var(--gold);
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .card-body {
-      padding: 15px;
+    .info {
+      padding: 10px;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
     }
-    .card-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 5px;
-      line-height: 1.35;
-    }
-    .card-price {
-      font-size: 1.16rem;
-      font-weight: 800;
-      color: var(--blue);
-      margin-bottom: 12px;
-    }
-    .wa-btn {
+    .name { font-size: 0.92rem; font-weight: bold; margin-bottom: 4px; }
+    .price { font-size: 0.95rem; font-weight: bold; color: #0a2558; margin-bottom: 8px; }
+    .order-btn {
       margin-top: auto;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 6px;
-      background: var(--wa);
+      display: block;
+      text-align: center;
+      background: #16a34a;
       color: #fff;
       text-decoration: none;
-      padding: 11px 12px;
-      border-radius: 11px;
-      font-weight: 700;
-      font-size: 0.86rem;
-      transition: background 0.2s;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: bold;
     }
-    .wa-btn:hover { background: var(--wa-dark); }
 
-    /* Modal */
-    #imgModal {
+    #modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(4, 13, 33, 0.92);
-      backdrop-filter: blur(8px);
+      background: rgba(0,0,0,0.88);
       justify-content: center;
       align-items: center;
-      z-index: 9999;
-      padding: 16px;
+      z-index: 999;
+      padding: 14px;
     }
-    #imgModal img {
-      max-width: 100%;
-      max-height: 86vh;
-      border-radius: 14px;
-      background: #fff;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
-    }
+    #modal img { max-width: 100%; max-height: 86vh; border-radius: 10px; background: #fff; }
 
-    /* Footer */
     footer {
-      background: var(--navy);
+      background: #0a2558;
       color: #fff;
-      padding: 38px 16px 84px;
       text-align: center;
+      padding: 20px 12px;
+      font-size: 0.85rem;
+      line-height: 1.7;
     }
-    footer h3 { font-size: 1.45rem; color: var(--gold); font-weight: 800; margin-bottom: 6px; }
-    footer p { font-size: 0.88rem; color: #cbd5e1; line-height: 1.7; }
-    footer .addr { color: #fff; font-weight: 700; margin-top: 6px; }
-    footer .phones { color: #fef3c7; font-weight: 700; font-size: 0.98rem; margin-top: 6px; }
-    footer .phones a { color: #fef3c7; text-decoration: none; }
-    footer .copy { margin-top: 16px; font-size: 0.75rem; color: rgba(255,255,255,0.5); }
-
-    /* Floating WhatsApp */
-    .float-wa {
-      position: fixed;
-      right: 16px;
-      bottom: 18px;
-      background: var(--wa);
-      color: #fff;
-      text-decoration: none;
-      padding: 12px 18px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.45);
-      z-index: 99;
-    }
-
-    @media (max-width: 768px) {
-      .cat-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    @media (max-width: 560px) {
-      .nav-actions .nbtn-call { display: none; }
-      .cat-grid { grid-template-columns: repeat(2, 1fr); }
-      .product-grid { grid-template-columns: repeat(2, 1fr); gap: 11px; }
-      .img-box { height: 155px; }
-      .card-body { padding: 11px; }
-      .card-title { font-size: 0.86rem; }
-      .card-price { font-size: 0.96rem; margin-bottom: 10px; }
-      .wa-btn { font-size: 0.74rem; padding: 9px 6px; }
-    }
+    footer strong { color: #f5b942; font-size: 1.05rem; }
   </style>
 </head>
 <body>
 
-  <div class="topbar">
-    Bhokardan Naka, Jalna • <span>Designer Chairs &amp; Office Furniture • All Types of Air Coolers</span>
-  </div>
-
-  <nav class="navbar">
-    <div class="nav-wrap">
-      <a class="brand" href="#">
-        <div class="brand-icon">YC</div>
-        <div class="brand-text">
-          <strong>Your Choice Furniture</strong>
-          <small>JALNA SHOWROOM</small>
-        </div>
-      </a>
-      <div class="nav-actions">
-        <a class="nbtn nbtn-call" href="tel:+919322646344">📞 93226 46344</a>
-        <a class="nbtn nbtn-wa" href="https://wa.me/919322646344?text=Hello%20Your%20Choice%20Furniture%2C%20mujhe%20rates%20ki%20jankari%20chahiye." target="_blank">💬 WhatsApp</a>
-      </div>
+  <header>
+    <h1>Your Choice Furniture</h1>
+    <p>Designer Chairs, Office Furniture, Kappat &amp; All Types of Air Coolers • Bhokardan Naka, Jalna</p>
+    <div class="btns">
+      <a class="btn btn-call" href="tel:+919322646344">📞 9322646344</a>
+      <a class="btn btn-call" href="tel:+919967861846">📞 9967861846</a>
+      <a class="btn btn-wa" href="https://wa.me/919322646344?text=Hello%20Your%20Choice%20Furniture%2C%20mujhe%20jankari%20chahiye." target="_blank">💬 WhatsApp</a>
     </div>
-  </nav>
+  </header>
 
-  <section class="hero">
-    <div class="hero-wrap">
-      <div class="hero-pill">✨ Premium Showroom • Bhokardan Naka, Jalna</div>
-      <h1>Your Choice <span>Furniture</span></h1>
-      <p>Designer Chairs, Office Furniture, Office Kappat / Almirah aur All Types of Air Coolers — direct showroom rates par.</p>
-      <div class="hero-cta">
-        <a class="btn-hero btn-gold" href="tel:+919322646344">📞 Call: 93226 46344</a>
-        <a class="btn-hero btn-glass" href="tel:+919967861846">📞 Call: 99678 61846</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Shop Banner Card -->
-  <div class="shop-card-wrap">
-    <div class="shop-card">
-      <img src="banner.jpg" alt="Your Choice Furniture Showroom Banner" id="bannerImg">
-      <div class="shop-card-foot">
-        <strong>Your Choice — Bhokardan Naka, Jalna</strong>
-        <div class="nums">
-          <a href="tel:+919322646344">9322646344</a>
-          <a href="tel:+919967861846">9967861846</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="controls" id="collection">
-    <div class="cat-grid" id="catGrid">
-      <div class="cat-tile active" data-filter="all">
-        <span class="ico">✨</span>
-        <strong>All Items</strong>
-      </div>
-      <div class="cat-tile" data-filter="chair">
-        <span class="ico">🪑</span>
-        <strong>Chairs</strong>
-      </div>
-      <div class="cat-tile" data-filter="office">
-        <span class="ico">🗄️</span>
-        <strong>Office Furniture</strong>
-      </div>
-      <div class="cat-tile" data-filter="cooler">
-        <span class="ico">❄️</span>
-        <strong>Air Coolers</strong>
-      </div>
-      <div class="cat-tile" data-filter="almirah">
-        <span class="ico">🚪</span>
-        <strong>Kappat / Almirah</strong>
-      </div>
-    </div>
-
-    <div class="toolbar">
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Search: Chair, Table, Cooler, Kappat..." />
-      </div>
-      <select class="sort-select" id="sortSelect">
-        <option value="newest">Newest First</option>
-        <option value="low">Price: Low to High</option>
-        <option value="high">Price: High to Low</option>
-      </select>
-    </div>
+  <div class="banner-box" id="bannerBox">
+    <img src="banner.jpg" alt="Your Choice Furniture Banner" onerror="document.getElementById('bannerBox').style.display='none'">
   </div>
 
   <main>
-    <div class="head-row">
-      <h2>Latest Collection</h2>
-      <span id="itemCount"></span>
-    </div>
-    <div id="status-msg">Products load ho rahe hain...</div>
-    <div class="product-grid" id="productGrid"></div>
+    <h2>Our Products</h2>
+    <div id="status">Products load ho rahe hain...</div>
+    <div class="grid" id="grid"></div>
   </main>
 
-  <div id="imgModal" onclick="this.style.display='none'">
-    <img id="modalImg" src="" alt="Product Photo" />
+  <div id="modal" onclick="this.style.display='none'">
+    <img id="modalImg" src="" alt="Photo">
   </div>
 
-  <a class="float-wa" href="https://wa.me/919322646344?text=Hello%20Your%20Choice%20Furniture%2C%20mujhe%20jankari%20chahiye." target="_blank">
-    💬 Order on WhatsApp
-  </a>
-
   <footer>
-    <h3>Your Choice Furniture</h3>
-    <p>Designer Chairs &amp; Office Furniture | All Types of Air Coolers</p>
-    <p class="addr">Address: Bhokardan Naka, Jalna</p>
-    <p class="phones">Contact: <a href="tel:+919322646344">9322646344</a> | <a href="tel:+919967861846">9967861846</a></p>
-    <p class="copy">© 2026 Your Choice Furniture, Jalna. All rights reserved.</p>
+    <strong>Your Choice Furniture</strong><br>
+    Bhokardan Naka, Jalna<br>
+    Contact: 9322646344 | 9967861846
   </footer>
 
   <script type="module">
@@ -578,75 +171,58 @@
       appId: "1:748074179262:web:062acaeed5e7037aa61cef"
     };
 
-    const grid = document.getElementById("productGrid");
-    const statusMsg = document.getElementById("status-msg");
-    const itemCount = document.getElementById("itemCount");
-    const modal = document.getElementById("imgModal");
+    const status = document.getElementById("status");
+    const grid = document.getElementById("grid");
+    const modal = document.getElementById("modal");
     const modalImg = document.getElementById("modalImg");
-    const bannerImg = document.getElementById("bannerImg");
-    const searchInput = document.getElementById("searchInput");
-    const sortSelect = document.getElementById("sortSelect");
-    const tiles = document.querySelectorAll(".cat-tile");
-    const whatsappNumber = "919322646344";
 
-    if (bannerImg) {
-      bannerImg.addEventListener("error", () => { bannerImg.style.display = "none"; });
-      bannerImg.addEventListener("click", () => {
-        if (bannerImg.src) {
-          modalImg.src = bannerImg.src;
-          modal.style.display = "flex";
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+
+      onValue(ref(db, "products"), (snapshot) => {
+        const data = snapshot.val();
+        grid.innerHTML = "";
+
+        if (!data) {
+          status.style.display = "block";
+          status.textContent = "Abhi koi product upload nahi hai.";
+          return;
         }
+
+        status.style.display = "none";
+        const items = Object.keys(data).map((k) => data[k]).reverse();
+
+        items.forEach((p) => {
+          const name = p.name || "Product";
+          const price = p.price ? `<div class="price">${p.price}</div>` : "";
+          const img = p.imageUrl || p.image || p.photo || "";
+          const msg = encodeURIComponent(`Hello Your Choice Furniture, mujhe "${name}" ka rate chahiye.`);
+
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <img src="${img}" alt="${name}" loading="lazy">
+            <div class="info">
+              <div class="name">${name}</div>
+              ${price}
+              <a class="order-btn" href="https://wa.me/919322646344?text=${msg}" target="_blank">WhatsApp Order</a>
+            </div>
+          `;
+          card.querySelector("img").onclick = () => {
+            if (img) { modalImg.src = img; modal.style.display = "flex"; }
+          };
+          grid.appendChild(card);
+        });
+      }, (err) => {
+        status.style.display = "block";
+        status.textContent = "Error: " + err.message;
       });
+    } catch (e) {
+      status.style.display = "block";
+      status.textContent = "Error: " + e.message;
     }
+  </script>
 
-    let allProducts = [];
-    let currentFilter = "all";
-
-    function parsePrice(str) {
-      const num = String(str || "").replace(/[^\d.]/g, "");
-      return num ? parseFloat(num) : null;
-    }
-
-    function matchCategory(name, filter) {
-      if (filter === "all") return true;
-      if (filter === "almirah") return name.includes("almirah") || name.includes("kappat") || name.includes("kapat") || name.includes("cupboard");
-      if (filter === "office") return name.includes("office") || name.includes("table") || name.includes("desk");
-      return name.includes(filter);
-    }
-
-    function renderProducts() {
-      const q = (searchInput.value || "").trim().toLowerCase();
-      let list = allProducts.filter((p) => {
-        const name = (p.name || "").toLowerCase();
-        return (!q || name.includes(q)) && matchCategory(name, currentFilter);
-      });
-
-      const sortVal = sortSelect.value;
-      if (sortVal === "low") {
-        list = [...list].sort((a, b) => (parsePrice(a.price) ?? 9999999) - (parsePrice(b.price) ?? 9999999));
-      } else if (sortVal === "high") {
-        list = [...list].sort((a, b) => (parsePrice(b.price) ?? -1) - (parsePrice(a.price) ?? -1));
-      }
-
-      grid.innerHTML = "";
-      itemCount.textContent = list.length ? `${list.length} items` : "";
-
-      if (allProducts.length === 0) {
-        statusMsg.style.display = "block";
-        statusMsg.textContent = "Abhi koi product upload nahi hua hai.";
-        return;
-      }
-
-      if (list.length === 0) {
-        statusMsg.style.display = "block";
-        statusMsg.textContent = "Is search ya category mein koi product nahi mila.";
-        return;
-      }
-
-      statusMsg.style.display = "none";
-
-      list.forEach((p) => {
-        const name = p.name || "Product";
-        const price = p.price ? `<div class="card-price">${p.price}</div>` : "";
-        const imgUrl = p.imageUrl || p.image || p.photo || "";
-        const msg = encodeURIComponent(`Hello Your Choice Furniture, mujhe "${name}" ke baare 
+</body>
+</html>
